@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R.C.Z VPN</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #080e19; color: white; font-family: Arial, sans-serif;
+  min-height: 100vh; padding: 20px;
+}
+.container { max-width: 430px; margin: auto; }
+.header { text-align: center; padding: 25px 0; }
+.logo {
+  color: #00e5a0; font-size: 27px; font-weight: bold;
+  letter-spacing: 1.5px; line-height: 1.3;
+}
+.tagline {
+  color: #91a0b5; font-size: 10px; margin-top: 8px;
+  letter-spacing: 2px;
+}
+.status { text-align: center; margin: 20px 0; }
+#statusText { color: #ff6577; font-size: 19px; font-weight: bold; }
+#statusSub { color: #8493a8; font-size: 12px; margin-top: 8px; }
+.power-area { display: flex; justify-content: center; margin: 30px 0; }
+.power {
+  width: 145px; height: 145px; border-radius: 50%;
+  border: 3px solid #00e5a0; background: #101e2c; color: #00e5a0;
+  box-shadow: 0 0 30px #00e5a033; display: flex;
+  justify-content: center; align-items: center; cursor: pointer;
+}
+.power svg { width: 65px; height: 65px; }
+.power.active { background: #063d32; box-shadow: 0 0 35px #00e5a055; }
+.server-box {
+  background: #151f30; padding: 18px; border-radius: 15px;
+  margin: 25px 0; border: 1px solid #26354b;
+}
+.server-box label { color: #9aa9bd; font-size: 12px; }
+select {
+  width: 100%; margin-top: 12px; padding: 14px;
+  background: #0c1523; color: white; border: 1px solid #00e5a0;
+  border-radius: 10px; font-size: 15px; outline: none;
+}
+.rcz-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin-top: 20px;
+}
+.rcz-info {
+  background: #151f30; border: 1px solid #26354b;
+  border-radius: 14px; padding: 18px 10px; text-align: center;
+}
+.rcz-info span {
+  display: block; color: #9aa9bd; font-size: 11px; margin-bottom: 12px;
+}
+.rcz-info strong { color: #00e5a0; font-size: 15px; }
+.signal-bars {
+  display: flex; justify-content: center; align-items: end;
+  gap: 5px; height: 25px; margin-top: 12px;
+}
+.signal-bars i {
+  display: block; width: 7px; border-radius: 4px;
+  background: #00e5a0; animation: signalPulse 0.8s infinite alternate;
+}
+.signal-bars i:nth-child(1) { height: 7px; animation-delay: 0s; }
+.signal-bars i:nth-child(2) { height: 12px; animation-delay: 0.2s; }
+.signal-bars i:nth-child(3) { height: 18px; animation-delay: 0.4s; }
+.signal-bars i:nth-child(4) { height: 25px; animation-delay: 0.6s; }
+@keyframes signalPulse {
+  from { opacity: 0.3; } to { opacity: 1; }
+}
+.footer {
+  text-align: center; margin-top: 35px; color: #718096;
+  font-size: 11px; line-height: 2;
+}
+.preview-note {
+  text-align: center; color: #f5bd64; font-size: 11px; margin-top: 18px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="logo">ROBAYED CYBER ZOON VPN</div>
+    <div class="tagline">PROFESSIONAL CYBER SOLUTION PARTNER</div>
+  </div>
+
+  <div class="status">
+    <div id="statusText">DISCONNECTED</div>
+    <div id="statusSub">Ready to preview</div>
+  </div>
+
+  <div class="power-area">
+    <button class="power" id="power" type="button" onclick="toggleVPN()" aria-label="Preview power button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round">
+        <path d="M12 2v10"/>
+        <path d="M5.5 5.5a9 9 0 1 0 13 0"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="server-box">
+    <label for="server">SELECT SERVER LOCATION</label>
+    <select id="server" onchange="changeServer()">
+      <option value="Singapore">🇸🇬 Singapore</option>
+      <option value="USA">🇺🇸 United States</option>
+      <option value="Germany">🇩🇪 Germany</option>
+      <option value="Netherlands">🇳🇱 Netherlands</option>
+      <option value="Japan">🇯🇵 Japan</option>
+    </select>
+  </div>
+
+  <div class="rcz-grid">
+    <div class="rcz-info">
+      <span>CONNECTION TIME</span>
+      <strong id="timer">00:00:00</strong>
+    </div>
+    <div class="rcz-info">
+      <span>SERVER LOCATION</span>
+      <strong id="location">Singapore</strong>
+    </div>
+    <div class="rcz-info">
+      <span>⬇ DOWNLOAD SPEED</span>
+      <strong>Not measured</strong>
+      <div class="signal-bars" aria-label="Decorative animation">
+        <i></i><i></i><i></i><i></i>
+      </div>
+    </div>
+    <div class="rcz-info">
+      <span>⬆ UPLOAD SPEED</span>
+      <strong>Not measured</strong>
+      <div class="signal-bars" aria-label="Decorative animation">
+        <i></i><i></i><i></i><i></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="preview-note">Thank You — Enjoy R.C.Z VPN Preview</div>
+
+  <div class="footer">
+    <div>Developed by Robayed Hasan Raja</div>
+    <div>ROBAYED CYBER ZOON</div>
+    <div>R.C.Z VPN © 2026</div>
+    <div>Professional Cyber Solution Partner</div>
+  </div>
+</div>
+
+<script>
+let isConnected = false;
+let seconds = 0;
+let timerInterval = null;
+
+function toggleVPN() {
+  isConnected = !isConnected;
+
+  const power = document.getElementById("power");
+  const status = document.getElementById("statusText");
+  const sub = document.getElementById("statusSub");
+
+  if (isConnected) {
+    power.classList.add("active");
+    status.innerText = "PREVIEW ACTIVE";
+    status.style.color = "#00e5a0";
+    sub.innerText = "Interface preview only — VPN not connected";
+
+    seconds = 0;
+    timerInterval = setInterval(function() {
+      seconds++;
+      const h = String(Math.floor(seconds / 3600)).padStart(2, "0");
+      const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, "0");
+      const s = String(seconds % 60).padStart(2, "0");
+      document.getElementById("timer").innerText = h + ":" + m + ":" + s;
+    }, 1000);
+  } else {
+    power.classList.remove("active");
+    status.innerText = "DISCONNECTED";
+    status.style.color = "#ff6577";
+    sub.innerText = "Ready to preview";
+    clearInterval(timerInterval);
+    timerInterval = null;
+    seconds = 0;
+    document.getElementById("timer").innerText = "00:00:00";
+  }
+}
+
+function changeServer() {
+  const server = document.getElementById("server").value;
+  document.getElementById("location").innerText = server;
+}
+</script>
+</body>
+</html>
